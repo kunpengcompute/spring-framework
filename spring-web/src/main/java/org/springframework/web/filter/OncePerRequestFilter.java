@@ -75,7 +75,7 @@ public abstract class OncePerRequestFilter extends GenericFilterBean {
 	 */
 	public static final String ALREADY_FILTERED_SUFFIX = ".FILTERED";
 
-
+	private String attrNameCache = null;
 	/**
 	 * This {@code doFilter} implementation stores a request attribute for
 	 * "already filtered", proceeding without filtering again if the
@@ -169,11 +169,14 @@ public abstract class OncePerRequestFilter extends GenericFilterBean {
 	 * @see #ALREADY_FILTERED_SUFFIX
 	 */
 	protected String getAlreadyFilteredAttributeName() {
+		if (attrNameCache != null) {
+			return attrNameCache;
+		}
 		String name = getFilterName();
 		if (name == null) {
 			name = getClass().getName();
 		}
-		return name + ALREADY_FILTERED_SUFFIX;
+		return attrNameCache = name + ALREADY_FILTERED_SUFFIX;
 	}
 
 	/**
