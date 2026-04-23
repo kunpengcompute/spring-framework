@@ -169,14 +169,14 @@ public abstract class OncePerRequestFilter extends GenericFilterBean {
 	 * @see #ALREADY_FILTERED_SUFFIX
 	 */
 	protected String getAlreadyFilteredAttributeName() {
-		if (attrNameCache != null) {
-			return attrNameCache;
+		if (this.attrNameCache != null) {
+			return this.attrNameCache;
 		}
 		String name = getFilterName();
 		if (name == null) {
 			name = getClass().getName();
 		}
-		return attrNameCache = name + ALREADY_FILTERED_SUFFIX;
+		return this.attrNameCache = name + ALREADY_FILTERED_SUFFIX;
 	}
 
 	/**
